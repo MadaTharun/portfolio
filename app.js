@@ -318,8 +318,10 @@ position();
     voiceEvents?.abort();
     const events=voiceEvents=new AbortController();
     const {signal}=events;
-    narration.pause();
-    narration.currentTime=0;
+    // Native autoplay may have started before this deferred script ran.
+    // Only rewind a previous visit restored from the back-forward cache.
+    if(narration.ended || (narration.paused && narration.currentTime>0))narration.currentTime=0;
+    if(!narration.paused){events.abort();return}
     function speak(){
       if(signal.aborted||document.hidden||!narration.paused||narration.ended)return;
       if(narration.error)narration.load();
@@ -332,6 +334,10 @@ position();
     for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
       window.addEventListener(event,speak,{signal,passive:true,capture:true});
     }
+    // Retry without a click when a background tab opens or media becomes ready.
+    narration.addEventListener('canplay',speak,{signal,once:true});
+    window.addEventListener('focus',speak,{signal});
+    window.addEventListener('pageshow',speak,{signal,once:true});
     document.addEventListener('visibilitychange',speak,{signal});
     speak();
   }
