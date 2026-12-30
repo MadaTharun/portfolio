@@ -311,23 +311,34 @@ position();
     c.restore();frame=requestAnimationFrame(draw);
   }
   const narration=byId('welcome');
+  // Attempt the greeting on every visit. If autoplay is blocked, keep the
+  // interaction fallback alive even after the opening sequence has left.
   let voiceEvents;
   function startVoice(){
     voiceEvents?.abort();
     const events=voiceEvents=new AbortController();
+    const {signal}=events;
+    narration.pause();
     narration.currentTime=0;
     function speak(){
-      if(!playing||events.signal.aborted||!narration.paused||narration.ended)return;
-      narration.play().then(()=>events.abort()).catch(err=>{
-        if(err.name!=='NotAllowedError')events.abort();
-      });
+      if(signal.aborted||document.hidden||!narration.paused||narration.ended)return;
+      if(narration.error)narration.load();
+      const attempt=narration.play();
+      // A rejected autoplay attempt is normal on first visits. A real
+      // interaction will call play() synchronously with user activation.
+      attempt?.catch(()=>{});
     }
-    // No gate. If autoplay is restricted, retry within an actual user gesture.
-    for(const event of ['pointerdown','touchend','click','keydown']){
-      window.addEventListener(event,speak,{signal:events.signal,passive:true});
+    narration.addEventListener('playing',()=>events.abort(),{signal,once:true});
+    for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
+      window.addEventListener(event,speak,{signal,passive:true,capture:true});
     }
+    document.addEventListener('visibilitychange',speak,{signal});
     speak();
   }
+  window.addEventListener('pagehide',()=>{
+    voiceEvents?.abort();
+    narration.pause();
+  });
   function finish(){
     clearTimeout(cleanTimer);opening.hidden=true;opening.className='';
     root.classList.remove('screening');
@@ -338,8 +349,6 @@ position();
   }
   function closeFilm(fast=false){
     if(!playing)return;
-    voiceEvents?.abort();
-    if(fast||narration.paused)narration.pause();
     playing=false;clearTimeout(endTimer);cancelAnimationFrame(frame);
     align();
     opening.classList.add('exit');
@@ -361,7 +370,7 @@ position();
   window.addEventListener('motionchange',()=>{if(paused)closeFilm(true)});
   window.addEventListener('hashchange',()=>closeFilm(true));
   window.addEventListener('load',()=>{if(playing)align()},{once:true});
-  window.addEventListener('pageshow',e=>{if(e.persisted&&opening.hidden)play()});
+  window.addEventListener('pageshow',e=>{if(e.persisted){if(opening.hidden)play();else startVoice()}});
   play();
 })();
 
