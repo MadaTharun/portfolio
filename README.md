@@ -1,5 +1,7 @@
 # Tharun Mada — Developer portfolio
 
+[Visit Tharun Mada’s live portfolio](https://tharun-mada.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/tharun-mada-b23238299/)
+
 A static portfolio with interactive examples from my projects. Built with HTML, CSS, vanilla JavaScript and a scroll-responsive portrait.
 
 ## Try the demos
@@ -18,7 +20,7 @@ Run `python3 -m http.server 8080` in this directory and open http://localhost:80
 
 Manrope, IBM Plex Mono and DM Serif Display are bundled with their respective Open Font License files. The downloadable résumé is the public version.
 
-The introduction uses a Gnani Arko voiceover. The intro starts immediately. If the browser blocks audio autoplay, a tap, click or keypress during the intro starts the voice. The page respects reduced motion. Portrait poses are AI-assisted studio edits of my profile picture. The interactive objects are rendered locally with JavaScript, CSS and Canvas.
+The introduction uses a Gnani Arko voiceover. The intro starts immediately. Each visit attempts playback once the page is visible. If the browser blocks autoplay, the first permitted tap, click or keypress starts the greeting, even after the intro ends. The page respects reduced motion. Portrait poses are AI-assisted studio edits of my profile picture. The interactive objects are rendered locally with JavaScript, CSS and Canvas.
 
 The portrait uses 81 precomputed frames. A single decoded image supplies the canvas in both directions. The original static portrait remains available for reduced motion and as a fallback.
 
