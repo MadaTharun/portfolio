@@ -50,8 +50,52 @@
 <link rel="preload" as="image" href="tharun.webp" fetchpriority="high">
 <link rel="preload" as="image" href="rotation.webp" media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="style.css?v=fast-2">
-<script src="app.js?v=welcome-2" defer></script>
+<script src="app.js?v=welcome-3" defer></script>
 <script src="motion.js?v=fast-1" defer></script>
+<style>
+  #idea {
+    position:relative; isolation:isolate; overflow:hidden; text-align:center;
+    display:grid; place-items:center; padding:clamp(84px,9vw,136px) 4vw;
+    scroll-margin-top:76px; color:#fff9f6;
+  }
+  #idea::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(ellipse 42% 40% at 55% 66%,#ff9c5921,transparent),
+               radial-gradient(ellipse 58% 50% at 42% 63%,#eb407a17,transparent);
+  }
+  #idea h2 {margin:0; font:800 clamp(25px,6.7vw,106px)/1.1 Manrope,sans-serif; letter-spacing:-.065em; color:inherit}
+  #idea .beat {display:inline-block; transform-origin:50% 100%}
+  #idea .build {display:block; font-size:.69em; letter-spacing:-.05em; margin:.23em 0 0; color:#e8d9d5}
+  #idea em {
+    display:block; padding:0 .15em .16em; font:italic 400 1.29em/1.08 DMSerif,Georgia,serif;
+    letter-spacing:-.055em; color:#ffb68d;
+  }
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    #idea em {
+      background:linear-gradient(107deg,#fb79aa 6%,#ffb381 24%,#ffedd0 34%,#fff 44%,#ffedd0 54%,#ffb381 67%,#fb79aa 92%);
+      background-size:250% 100%; background-position:0% 50%;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+  }
+  #idea h2::after {
+    content:""; display:block; width:68%; height:1px; margin:.36em auto 0;
+    background:linear-gradient(90deg,transparent,#fb679799 30%,#fff3d7 50%,#ffb17899 70%,transparent);
+    box-shadow:0 0 24px #ff735549;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    #idea.in-frame .beat, #idea.in-frame .build {animation:ideaRise .82s cubic-bezier(.2,.78,.21,1) var(--cue,0s) both}
+    #idea.in-frame em {animation:ideaRise 1s cubic-bezier(.2,.78,.21,1) .78s both, ideaLight 1.55s ease .85s both}
+    #idea.in-frame::before {animation:ideaBloom 2.2s ease-out both}
+    #idea.in-frame h2::after {animation:ideaRay 1.25s cubic-bezier(.19,1,.22,1) 1.09s both}
+  }
+  @keyframes ideaRise {
+    from {opacity:0; transform:perspective(750px) translateY(.48em) rotateX(-24deg) scale(.96); filter:blur(6px)}
+    to {opacity:1; transform:none; filter:blur(0)}
+  }
+  @keyframes ideaLight {from {background-position:100% 50%} to {background-position:0% 50%}}
+  @keyframes ideaBloom {from {opacity:0; transform:scale(.6)} 65% {opacity:1; transform:scale(1.14)} to {opacity:.85; transform:none}}
+  @keyframes ideaRay {from {opacity:0; transform:scaleX(0)} 40% {opacity:1} to {opacity:.72; transform:scaleX(1)}}
+</style>
 </head>
 <body id="top">
 <div id="opening" hidden role="region" tabindex="-1" aria-label="Welcome to Tharun’s portfolio">
@@ -73,7 +117,7 @@
     </div>
   </div>
   <img class="opening-logo" src="mark.svg" width="36" height="36" alt="">
-  <audio id="welcome" src="welcome.mp3" preload="auto"></audio>
+  <audio id="welcome" autoplay src="welcome.mp3" preload="auto"></audio>
 </div>
 
 <header>
@@ -209,6 +253,30 @@
 </dl></div>
 <div class="degree"><h3>B.E. in Computer Science and Engineering</h3><p>Sathyabama University, Chennai · 2025</p></div>
 </section>
+<section id="idea" aria-labelledby="idea-title">
+  <h2 id="idea-title" aria-label="Bring me your idea. Let’s turn it into a scalable reality.">
+    <span class="beat">Bring me</span> <span class="beat" style="--cue:.18s">your idea.</span>
+    <span class="build" style="--cue:.49s">Let’s turn it into a</span>
+    <em>scalable reality.</em>
+  </h2>
+</section>
+<script>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ending = document.getElementById('idea');
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) ending.classList.remove('in-frame');
+        else if (entry.intersectionRatio >= .15) ending.classList.add('in-frame');
+      }
+    }, {threshold:[0,.15]});
+    function observeEnding() { reveal.observe(ending); }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.getElementById('opening').hidden) observeEnding();
+      else window.addEventListener('filmend', observeEnding, {once:true});
+    }, {once:true});
+  })();
+</script>
 </main>
 <footer id="contact"><canvas aria-hidden="true" data-scene="flow"></canvas><div class="wrap"><div class="mono">Contact</div><h2>Let’s <em>connect.</em></h2><p>I’m looking for an entry-level software development role. I’d love to hear what your team is building.</p><a class="cta" href="https://www.linkedin.com/in/tharun-mada-b23238299/">Connect on LinkedIn <span aria-hidden="true">↗</span></a><a class="secondary" href="https://github.com/MadaTharun">GitHub ↗</a><a class="secondary" href="Tharun-Mada-Resume.pdf">Résumé ↗</a><div class="foot"><span>© 2026 Tharun Mada</span><a href="#top">Back to top ↑</a></div></div></footer>
 <template id="machine">
