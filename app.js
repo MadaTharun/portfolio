@@ -382,15 +382,14 @@ position();
 
 // The heading changes visually while its accessible name stays complete.
 (()=>{
-  const roles=[['Full Stack','Developer','a',1],['Android App','Developer','an',.8],['Automation','Engineer','an',.85],['Web Scraping','Developer','a',.72],['Generative AI','Developer','a',.74]];
-  const heading=byId('name'),lines=heading.querySelectorAll('span'),greeting=document.querySelector('.intro p');
+  const roles=[['Full Stack','Developer',1],['Android App','Developer',.8],['Automation','Engineer',.85],['Web Scraping','Developer',.72],['Generative AI','Developer',.74]];
+  const heading=byId('name'),lines=heading.querySelectorAll('span');
   let index=0,n=0,erase=false,timer=0,visible=false;
   function paint(){
-    const [first,second,article,factor]=roles[index];
+    const [first,second,factor]=roles[index];
     heading.style.setProperty('--type-size',factor);
     lines[0].textContent=first.slice(0,n);
     lines[1].textContent=second.slice(0,Math.max(0,n-first.length));
-    greeting.textContent='Hey, I’m '+article;
     lines[0].classList.toggle('typing',n<=first.length);
     lines[1].classList.toggle('typing',n>first.length);
   }
