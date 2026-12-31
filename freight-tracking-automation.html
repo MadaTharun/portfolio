@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Tracking Automation at Headrun | Tharun Mada</title>
+<meta name="description" content="Tharun Mada explains how he used Python, JavaScript and SQLite to monitor 16 freight sources at Headrun. Try an interactive example of duplicate alert filtering.">
+<meta name="author" content="Tharun Mada">
+<link rel="canonical" href="https://tharun-mada.vercel.app/freight-tracking-automation">
+<link rel="icon" href="mark.svg">
+<meta name="theme-color" content="#090809">
+<meta property="og:title" content="Freight Tracking Automation at Headrun | Tharun Mada">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tharun Mada">
+<meta property="og:url" content="https://tharun-mada.vercel.app/freight-tracking-automation">
+<meta property="og:description" content="Tharun Mada explains how he used Python, JavaScript and SQLite to monitor 16 freight sources at Headrun. Try an interactive example of duplicate alert filtering.">
+<meta property="og:image" content="https://tharun-mada.vercel.app/tharun.webp">
+<meta property="og:image:alt" content="Tharun Mada, the developer behind the project">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tharun-mada.vercel.app/freight-tracking-automation#page",
+  "url": "https://tharun-mada.vercel.app/freight-tracking-automation",
+  "name": "Freight Tracking Automation at Headrun | Tharun Mada",
+  "description": "Tharun Mada explains how he used Python, JavaScript and SQLite to monitor 16 freight sources at Headrun. Try an interactive example of duplicate alert filtering.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tharun-mada.vercel.app/#website",
+    "url": "https://tharun-mada.vercel.app/",
+    "name": "Tharun Mada",
+    "alternateName": "Tharun Mada Portfolio",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://tharun-mada.vercel.app/#tharun-mada"
+    }
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://tharun-mada.vercel.app/#tharun-mada",
+    "name": "Tharun Mada",
+    "url": "https://tharun-mada.vercel.app/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tharun-mada-b23238299/",
+      "https://github.com/MadaTharun"
+    ]
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "@id": "https://tharun-mada.vercel.app/#freight",
+    "name": "Freight tracking dashboard",
+    "url": "https://tharun-mada.vercel.app/#freight"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tharun Mada",
+        "item": "https://tharun-mada.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Freight tracking automation",
+        "item": "https://tharun-mada.vercel.app/freight-tracking-automation"
+      }
+    ]
+  },
+  "relatedLink": [
+    "https://tharun-mada.vercel.app/android-restaurant-ordering",
+    "https://tharun-mada.vercel.app/java-transport-reservations"
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:DMSerif;src:url(serif.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Plex;src:url(mono.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 60% 440px at 80% 8%,#36192477,transparent),#090809;color:#fff9f6;font:500 17px/1.72 Manrope,Arial,sans-serif;color-scheme:dark}
+header,main,footer{width:min(88%,1160px);margin:auto}header,footer,header a,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:24px 0;border-bottom:1px solid #ffffff24;font-size:14px}
+a{color:#ffb58a;text-underline-offset:5px;font-weight:750}a:hover{color:white}header a{text-decoration:none;color:#fff}header a:first-child{font-size:clamp(16px,2vw,22px);font-weight:800;letter-spacing:-.05em;gap:7px}
+h1,h2,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.06em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(43px,5.1vw,78px);margin:20px 0}em{font:italic 400 1.06em/1.04 DMSerif,Georgia,serif;letter-spacing:-.04em;color:#ffb080}h2{font-size:clamp(29px,3.2vw,48px);margin-bottom:18px}p{color:#ded4db;max-width:61ch}p+p{margin-top:14px}.label{font:500 12px/1.6 Plex,monospace;color:#ffa876;letter-spacing:.1em;text-transform:uppercase}
+.lead,.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,95px);align-items:center;padding:clamp(46px,7vw,106px) 0}.detail{border-top:1px solid #ffffff24;align-items:start}.detail h2{margin-top:14px}.by{font-size:14px;margin:24px 0;color:#c8bbc4}.pill{display:inline-block;background:#fff;color:#121010;padding:11px 21px;border-radius:44px;text-decoration:none;font-size:15px}.pill:hover{background:#ffc392;color:#151111}
+
+.lead{grid-template-columns:1fr 1.12fr;gap:clamp(34px,5vw,68px)}
+
+.monitor{min-width:0;background:linear-gradient(140deg,#2d2029,#130f13);border:1px solid #ffffff26;border-radius:24px;padding:clamp(19px,2.5vw,32px);box-shadow:0 26px 75px #0003}
+.monitor h2{font-size:clamp(24px,2.5vw,32px);margin:8px 0 24px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.metrics dt,.note{color:#d2c1cc;font-size:13px;line-height:1.5}.metrics dd{margin:2px 0 0;font-size:32px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.metrics div:nth-child(2){color:#ffb37e}
+.events{margin:0 0 16px;padding:0;list-style:none;font-size:14px}.events li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #ffffff20}.events span{font:12px Plex,monospace;color:#c2b1bd}.events b{color:#ffb680;font-weight:750}.events .ok{color:#93dfca}.events .quiet{color:#c8b6c6}
+.monitor fieldset{min-width:0;border:none;padding:0;margin:0 0 17px}.monitor legend{font-weight:700;font-size:14px;padding:0 0 8px}.choices{display:flex;gap:8px}.choices label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid #ffffff42;border-radius:12px;font-size:14px;font-weight:700;padding:9px 4px}.choices label:has(input:checked){background:#ffb47b1a;border-color:#ffb47b;color:#ffbd91}.choices input{margin:0;accent-color:#ffa876;cursor:pointer}.choices label:focus-within,a:focus-visible{outline:2px solid #ffd0a3;outline-offset:4px}.note{margin:0}.by a{white-space:nowrap}
+@media(max-width:480px){.events li{font-size:13px;gap:7px}.events span{font-size:11px}.choices label,.metrics dt{font-size:12px}.metrics dd{font-size:28px}}
+footer{border-top:1px solid #ffffff24;border-bottom:none;padding:32px 0 44px}footer a{white-space:nowrap}
+@media(max-width:830px){.lead,.detail{grid-template-columns:1fr;gap:24px}.lead{gap:38px}header,main,footer{max-width:590px}.detail h2{margin-bottom:0}body{font-size:16px}}
+@media(max-width:410px){header,footer{font-size:12px}header img{width:23px}h1{font-size:38px}.monitor{padding:16px}.metrics{gap:6px}footer{flex-wrap:wrap;gap:12px}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="mark.svg" alt="" width="30" height="30">Tharun Mada</a><a href="/#work">All projects ↗</a></header>
+<main>
+<section class="lead">
+<div>
+<div class="label">Headrun Technologies · Oct–Dec 2026</div>
+<h1>Five failures. <em>How many alerts?</em></h1>
+<p>During my software development internship at Headrun Technologies, I built a dashboard to monitor 16 freight tracking sources. When one source kept failing, the team needed to know about the problem without getting the same message over and over.</p>
+<div class="by">By <a href="/">Tharun Mada</a> · Full-stack developer</div>
+<a class="pill" href="#approach">How I handled repeat alerts ↓</a>
+</div>
+<section class="monitor" aria-labelledby="sample-title">
+<div class="label">Freight monitoring · Sample data</div>
+<h2 id="sample-title">Two sources, six checks</h2>
+<fieldset hidden id="rules"><legend>When should an alert go out?</legend>
+<div class="choices"><label><input type="radio" name="rule" value="all">Every failure</label><label><input type="radio" name="rule" value="first" checked>Once per issue</label></div></fieldset>
+<div aria-live="polite" aria-atomic="true"><dl class="metrics"><div><dt>Failures</dt><dd>5</dd></div><div><dt>Alerts</dt><dd id="sent">3</dd></div><div><dt>Suppressed</dt><dd id="skipped">2</dd></div></dl></div>
+<ol class="events">
+<li data-source="A"><span>09:00</span> A · Timeout <b>Alert</b></li>
+<li data-source="A"><span>09:01</span> A · Timeout <b class="quiet">Repeat</b></li>
+<li data-source="B"><span>09:02</span> B · Timeout <b>Alert</b></li>
+<li data-source="A"><span>09:03</span> A · Timeout <b class="quiet">Repeat</b></li>
+<li data-source="A" data-recovery><span>09:04</span> A · Recovered <b class="ok">Reset</b></li>
+<li data-source="A"><span>09:05</span> A · Timeout <b>Alert</b></li>
+</ol>
+<p class="note">This browser simulation uses fictional events. It sends no messages and contains no shipment data.</p>
+</section></section>
+<section class="detail" id="approach"><div><div class="label">01 / Monitoring</div><h2>When does a repeat become <em>a new issue?</em></h2></div>
+<div><p>I used Python APIs to feed a JavaScript dashboard. Automated checks flagged repeated failures, and I used SQLite to prevent duplicate notifications in Slack and Telegram.</p>
+<p>The example above illustrates the decision with a simple rule. Remember which sources have an open issue. If A times out again at 09:01, its issue is still open. B times out a minute later and needs its own alert, even though the error text is identical.</p>
+<p>At 09:04, A recovers. Its next timeout starts a new issue. That’s why the example produces three alerts from five failures. These numbers describe the simulation only.</p></div></section>
+<section class="detail"><div><div class="label">02 / Investigation</div><h2>What if a shipment record <em>is missing?</em></h2></div>
+<div><p>A source can respond successfully while a particular shipment is missing. That calls for a different question. Did the source fail, or is there a gap in the data?</p>
+<p>At Headrun, I connected a generative AI assistant to read-only tools through the Model Context Protocol (MCP) to investigate missing shipment records. The tools let the assistant inspect information without changing the underlying records.</p></div></section>
+<section class="detail"><div><div class="label">03 / Data quality</div><h2>What came back <em>from the crawl?</em></h2></div>
+<div><p>In a separate project at Headrun, I built crawlers for seven business directories and checked 45,406 records for missing fields. I also used Crawl4AI to extract hotel listings from Booking.com.</p>
+<p>Two other projects show how I handle decisions in an application. Try the <a href="/android-restaurant-ordering">restaurant table planner</a> or <a href="/java-transport-reservations">compare fares for a group trip</a>.</p></div></section>
+</main>
+<footer><a href="/">← Tharun Mada’s portfolio</a><a href="https://www.linkedin.com/in/tharun-mada-b23238299/" rel="me">LinkedIn ↗</a></footer>
+<script>
+const rules=document.getElementById('rules');
+function replay(){
+  const filter=rules.querySelector('input:checked').value==='first';
+  const active=new Set();
+  let sent=0,skipped=0;
+  for(const event of document.querySelectorAll('[data-source]')){
+    const source=event.dataset.source;
+    if(event.hasAttribute('data-recovery')){active.delete(source);continue;}
+    const repeat=filter&&active.has(source);
+    const result=event.querySelector('b');
+    result.textContent=repeat?'Repeat':'Alert';
+    result.classList.toggle('quiet',repeat);
+    if(repeat)skipped++;else sent++;
+    active.add(source);
+  }
+  document.getElementById('sent').textContent=sent;
+  document.getElementById('skipped').textContent=skipped;
+}
+rules.addEventListener('change',replay);
+replay();
+rules.hidden=false;
+</script>
+</body>
+</html>
