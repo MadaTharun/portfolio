@@ -24,6 +24,10 @@ The [Espressoulster Coffee case study](https://tharun-mada.vercel.app/android-re
 
 [Compare fares for 28 Indian cities](https://tharun-mada.vercel.app/java-transport-reservations). The case study explains how I used Java collections to manage booking histories. The browser demo compares sample fares before tax for up to six passengers.
 
+### Freight monitoring at Headrun
+
+[Try the alert simulator](https://tharun-mada.vercel.app/freight-tracking-automation). Switch between one notification per failure and one per open issue. Six fictional checks show how the same source can recover and fail again. The demo runs in the browser and contains no employer code or shipment data.
+
 ## How the portfolio works
 
 - **Opening and navigation** · The introduction plays on entry. Scroll, swipe up or press Escape to move directly to the portfolio. If the browser blocks the Gnani Arko voiceover, the first permitted tap, click or keypress starts it.
@@ -41,7 +45,7 @@ From the repository root, start a local server with Python 3. No build step or A
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [the homepage](http://127.0.0.1:8080/), [the Android case study](http://127.0.0.1:8080/android-restaurant-ordering.html) or [the transport case study](http://127.0.0.1:8080/java-transport-reservations.html). Use the full `.html` filenames on Python’s server. Vercel serves both case studies without the extension.
+Open [the homepage](http://127.0.0.1:8080/), [the Android case study](http://127.0.0.1:8080/android-restaurant-ordering.html), [the transport case study](http://127.0.0.1:8080/java-transport-reservations.html) or [the freight case study](http://127.0.0.1:8080/freight-tracking-automation.html). Use the full `.html` filenames on Python’s server. Vercel serves all three case studies without the extension.
 
 ## Assets
 
