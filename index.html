@@ -96,7 +96,10 @@
           "@id": "https://tharun-mada.vercel.app/#profile"
         }
       },
-      "relatedLink": "https://tharun-mada.vercel.app/android-restaurant-ordering",
+      "relatedLink": [
+        "https://tharun-mada.vercel.app/android-restaurant-ordering",
+        "https://tharun-mada.vercel.app/java-transport-reservations"
+      ],
       "hasPart": [
         {
           "@type": "CreativeWork",
@@ -120,7 +123,13 @@
           "creator": {
             "@id": "https://tharun-mada.vercel.app/#tharun-mada"
           },
-          "description": "Java console application for bus, train and flight reservations, with a browser demo for comparing sample fares."
+          "description": "Java console application for bus, train and flight reservations, with a browser demo for comparing sample fares.",
+          "subjectOf": {
+            "@type": "WebPage",
+            "@id": "https://tharun-mada.vercel.app/java-transport-reservations#page",
+            "url": "https://tharun-mada.vercel.app/java-transport-reservations",
+            "name": "Java Transport Reservations and Fare Calculator | Tharun Mada"
+          }
         }
       ],
       "author": {
@@ -315,6 +324,7 @@
 <p>One console application handles bus, train and flight bookings. I used Java collections to store each passenger’s booking history and generated a unique reference for each reservation.</p>
 <p>The Java app calculates fares and GST before booking. In the browser demo, try Chennai to Bengaluru with two passengers. A sample bus fare of ₹650 per person becomes ₹1,300 before tax. Swap the cities or change the travel mode to compare fares.</p>
 <ul class="tags"><li>Java</li><li>Object-oriented programming</li><li>Collections</li></ul>
+<a class="study-link" href="/java-transport-reservations">Read the Java transport case study <span aria-hidden="true">↗</span></a>
 </div>
 <div class="demo transport" data-nosnippet>
 <div class="demo-head mono"><b>Fare calculator</b><span>Sample prices</span></div>
