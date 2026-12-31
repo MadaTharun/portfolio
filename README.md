@@ -1,8 +1,12 @@
-# Tharun Mada — Developer portfolio
+# Tharun Mada — Full-stack and Android developer
 
 [Visit Tharun Mada’s live portfolio](https://tharun-mada.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/tharun-mada-b23238299/)
 
-A static portfolio with interactive examples from my projects. Built with HTML, CSS, vanilla JavaScript and a scroll-responsive portrait.
+I’m Tharun Mada, a full-stack developer in the Greater Chennai area. My portfolio covers my Android and web projects, Python automation at Headrun Technologies, and radar classification work at DRDL. I built this site with HTML, CSS, JavaScript and Canvas.
+
+## Android restaurant ordering
+
+[Read the Espressoulster Coffee case study](https://tharun-mada.vercel.app/android-restaurant-ordering). It covers table QR codes, takeaway directions with MapLibre and a staff dashboard. The interactive planner shows how a party of eight can use two tables instead of three.
 
 ## Try the demos
 
