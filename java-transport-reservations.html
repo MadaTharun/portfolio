@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Transport Reservations and Fare Calculator | Tharun Mada</title>
+<meta name="description" content="Explore Tharun Mada’s Java reservation project. Compare sample bus, train and flight fares across 28 Indian cities and see how distance and group size affect the total.">
+<meta name="author" content="Tharun Mada">
+<link rel="canonical" href="https://tharun-mada.vercel.app/java-transport-reservations">
+<link rel="icon" href="mark.svg">
+<meta name="theme-color" content="#090809">
+<meta property="og:title" content="Java Transport Reservations and Fare Calculator | Tharun Mada">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tharun Mada">
+<meta property="og:url" content="https://tharun-mada.vercel.app/java-transport-reservations">
+<meta property="og:description" content="Explore Tharun Mada’s Java reservation project. Compare sample bus, train and flight fares across 28 Indian cities and see how distance and group size affect the total.">
+<meta property="og:image" content="https://tharun-mada.vercel.app/tharun.webp">
+<meta property="og:image:alt" content="Tharun Mada, the developer behind the project">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tharun-mada.vercel.app/java-transport-reservations#page",
+  "url": "https://tharun-mada.vercel.app/java-transport-reservations",
+  "name": "Java Transport Reservations and Fare Calculator | Tharun Mada",
+  "description": "Explore Tharun Mada’s Java reservation project. Compare sample bus, train and flight fares across 28 Indian cities and see how distance and group size affect the total.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tharun-mada.vercel.app/#website",
+    "url": "https://tharun-mada.vercel.app/",
+    "name": "Tharun Mada",
+    "alternateName": "Tharun Mada Portfolio",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://tharun-mada.vercel.app/#tharun-mada"
+    }
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://tharun-mada.vercel.app/#tharun-mada",
+    "name": "Tharun Mada",
+    "url": "https://tharun-mada.vercel.app/"
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "name": "Transport reservations",
+    "url": "https://tharun-mada.vercel.app/#transport"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tharun Mada",
+        "item": "https://tharun-mada.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Java transport reservations",
+        "item": "https://tharun-mada.vercel.app/java-transport-reservations"
+      }
+    ]
+  },
+  "relatedLink": "https://tharun-mada.vercel.app/android-restaurant-ordering"
+}</script>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:DMSerif;src:url(serif.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Plex;src:url(mono.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 60% 440px at 80% 8%,#36192477,transparent),#090809;color:#fff9f6;font:500 17px/1.72 Manrope,Arial,sans-serif;color-scheme:dark}
+header,main,footer{width:min(88%,1160px);margin:auto}header,footer,header a,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:24px 0;border-bottom:1px solid #ffffff24;font-size:14px}
+a{color:#ffb58a;text-underline-offset:5px;font-weight:750}a:hover{color:white}header a{text-decoration:none;color:#fff}header a:first-child{font-size:clamp(16px,2vw,22px);font-weight:800;letter-spacing:-.05em;gap:7px}
+h1,h2,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.06em;line-height:1.06;text-wrap:balance}h1{font-size:clamp(43px,5.1vw,78px);margin:20px 0}em{font:italic 400 1.06em/1.04 DMSerif,Georgia,serif;letter-spacing:-.04em;color:#ffb080}h2{font-size:clamp(29px,3.2vw,48px);margin-bottom:18px}p{color:#ded4db;max-width:61ch}p+p{margin-top:14px}.label{font:500 12px/1.6 Plex,monospace;color:#ffa876;letter-spacing:.1em;text-transform:uppercase}
+.lead,.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,95px);align-items:center;padding:clamp(46px,7vw,106px) 0}.detail{border-top:1px solid #ffffff24;align-items:start}.detail h2{margin-top:14px}.by{font-size:14px;margin:24px 0;color:#c8bbc4}.pill{display:inline-block;background:#fff;color:#121010;padding:11px 21px;border-radius:44px;text-decoration:none;font-size:15px}.pill:hover{background:#ffc392;color:#151111}
+
+.lead{grid-template-columns:1fr 1.12fr;gap:clamp(34px,5vw,68px)}
+.fares{min-width:0;padding:clamp(18px,2.5vw,32px);background:linear-gradient(135deg,#2c1e26,#130f12);border:1px solid #ffffff29;border-radius:24px;box-shadow:0 32px 74px #0004}
+.fares h2{font-size:clamp(25px,2.35vw,33px);margin:8px 0 23px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label,.row{font-size:14px;color:#e9dce5;min-width:0}
+select{display:block;width:100%;font:700 15px Manrope,sans-serif;color:#fff;background:#151215;border:1px solid #ffffff40;border-radius:10px;padding:10px 7px;margin-top:5px;cursor:pointer}input{accent-color:#ffb077;cursor:pointer;width:100%;margin:8px 0 4px}
+.row{display:block;margin-top:18px}.row b{font-size:19px;color:#ffb47e}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}td,th{border-bottom:1px solid #ffffff20;padding:10px 0}th:first-child{text-align:left}thead th{font-size:12px;color:#d4bfcd;font-weight:600}td:last-child{font-weight:800}td:first-of-type{color:#ddced8}.farebar{display:block;width:100%;height:4px;border-radius:5px;background:linear-gradient(90deg,#fe7896,#ffcc90);margin-top:7px;transform-origin:right;transform:scaleX(var(--share,1))}th[scope=row]{font-weight:650}td:last-child{width:39%}
+.fares .note{color:#cdbdca;font-size:13px;line-height:1.5;margin:14px 0 0}.fares .route{color:#ffbf8d;font-size:14px;min-height:1.6em;margin:6px 0}a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffc080;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.farebar{transition:transform .25s ease-out}}
+footer{border-top:1px solid #ffffff24;border-bottom:none;padding:32px 0 44px}footer a{white-space:nowrap}
+@media(max-width:830px){.lead,.detail{grid-template-columns:1fr;gap:24px}.lead{gap:38px}header,main,footer{max-width:590px}.detail h2{margin-bottom:0}body{font-size:16px}}
+@media(max-width:410px){header,footer{font-size:12px}header img{width:23px}h1{font-size:38px}.fares{padding:16px}select,table{font-size:14px}.fields{gap:8px}footer{flex-wrap:wrap;gap:12px}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="mark.svg" alt="" width="30" height="30">Tharun Mada</a><a href="/#work">All projects ↗</a></header>
+<main>
+<section class="lead">
+<div>
+<div class="label">Java · Transport reservations · 2024</div>
+<h1>One route, <em>three fares.</em></h1>
+<p>I built a Java console application for booking bus, train and flight tickets. For this portfolio, I built a browser calculator that lets you compare the cost of all three options for the same trip.</p>
+<div class="by">By <a href="/">Tharun Mada</a> · Full-stack developer</div>
+<a class="pill" href="/#transport">Try the original fare demo ↗</a>
+</div>
+<section class="fares" aria-labelledby="compare-title">
+<div class="label">Interactive example</div>
+<h2 id="compare-title">Compare sample fares</h2>
+<div class="fields">
+<label>From<select id="from"><option>Chennai</option></select></label>
+<label>To<select id="to"><option>Bengaluru</option></select></label>
+</div>
+<label class="row" for="passengers">Passengers <b id="count" aria-hidden="true">2</b></label>
+<input type="range" id="passengers" min="1" max="6" step="1" value="2">
+<div aria-live="polite" aria-atomic="true">
+<p class="route" id="distance">Chennai to Bengaluru</p>
+<table aria-label="Illustrative fares before tax in Indian rupees">
+<thead><tr><th scope="col">Travel mode</th><th scope="col">Per person</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr data-min="120" data-base="650"><th scope="row">Bus</th><td>₹650</td><td><span>₹1,300</span><i class="farebar" style="--share:.203125"></i></td></tr>
+<tr data-min="80" data-base="480"><th scope="row">Train</th><td>₹480</td><td><span>₹960</span><i class="farebar" style="--share:.15"></i></td></tr>
+<tr data-min="2200" data-base="3200"><th scope="row">Flight</th><td>₹3,200</td><td><span>₹6,400</span><i class="farebar"></i></td></tr>
+</tbody></table></div>
+<p class="note">Sample prices before tax. The bars compare totals for your route. This demo doesn’t check live schedules or issue tickets.</p>
+</section></section>
+<section class="detail"><div><div class="label">01 / The console application</div><h2>Keeping track of <em>repeat bookings.</em></h2></div>
+<div><p>A passenger takes a bus to Bengaluru and a train back to Chennai. How can they find both reservations later, even if they make the same trip every week?</p>
+<p>I used Java collections to keep each passenger’s reservations together and generated a unique reference for every booking. That reference distinguishes two bookings even when the passenger, route and travel mode are identical. The application calculates the fare and GST before confirmation.</p></div></section>
+<section class="detail"><div><div class="label">02 / The browser calculator</div><h2>How distance <em>changes the fare.</em></h2></div>
+<div><p>The demo uses approximate coordinates for 28 Indian cities. I use the haversine formula to estimate the distance between city centres along the Earth’s surface. A train or bus can take a longer route.</p>
+<p>Chennai to Bengaluru is the reference trip. The bus fare starts at ₹120, plus ₹530 for each multiple of the reference distance. For a trip twice as long, that works out to ₹1,180 per person. I round each fare to the nearest ₹10 before multiplying by the passenger count.</p>
+<p>For two passengers travelling from Chennai to Bengaluru, the bus costs ₹1,300 and the train costs ₹960. Choosing the train saves the pair ₹340 in this example.</p></div></section>
+<section class="detail"><div><div class="label">03 / Try it yourself</div><h2>What stays <em>the same?</em></h2></div>
+<div><p>Reverse the route. The distance is the same in both directions, so each fare stays the same. Change only the passenger count and the per-person price stays fixed while the total changes. Choose the same city twice and the calculator asks for a different destination.</p>
+<p>Group size also matters in my next project. See <a href="/android-restaurant-ordering">how my Android restaurant app assigns tables</a>.</p></div></section>
+</main>
+<footer><a href="/">← Tharun Mada’s portfolio</a><a href="/#contact">Get in touch ↗</a></footer>
+<script>
+const cities={
+  Ahmedabad:[23.02,72.57],Amritsar:[31.63,74.87],Bengaluru:[12.97,77.59],
+  Bhubaneswar:[20.3,85.82],Chandigarh:[30.73,76.78],Chennai:[13.08,80.27],
+  Coimbatore:[11.02,76.96],Delhi:[28.61,77.21],Goa:[15.49,73.83],
+  Guwahati:[26.14,91.74],Hyderabad:[17.39,78.49],Indore:[22.72,75.86],
+  Jaipur:[26.91,75.79],Kochi:[9.93,76.27],Kolkata:[22.57,88.36],
+  Lucknow:[26.85,80.95],Madurai:[9.93,78.12],Mangaluru:[12.91,74.86],
+  Mumbai:[19.08,72.88],Mysuru:[12.3,76.64],Nagpur:[21.15,79.09],
+  Patna:[25.59,85.14],Pune:[18.52,73.86],Tirupati:[13.63,79.42],
+  Trivandrum:[8.52,76.94],Varanasi:[25.32,82.97],Vijayawada:[16.51,80.65],
+  Visakhapatnam:[17.69,83.22]
+};
+function distance(a,b){
+  const [lat,lng]=cities[a].map(x=>x*Math.PI/180);
+  const [lat2,lng2]=cities[b].map(x=>x*Math.PI/180);
+  const h=Math.sin((lat2-lat)/2)**2+Math.cos(lat)*Math.cos(lat2)*Math.sin((lng2-lng)/2)**2;
+  return 12742*Math.asin(Math.sqrt(h));
+}
+const referenceKm=distance('Chennai','Bengaluru');
+const originCity=document.getElementById('from');
+const destinationCity=document.getElementById('to');
+const passengers=document.getElementById('passengers');
+const rows=[...document.querySelectorAll('tr[data-base]')];
+for(const select of [originCity,destinationCity]){
+  const initial=select.value;
+  select.replaceChildren(...Object.keys(cities).map(name=>new Option(name,name)));
+  select.value=initial;
+  select.addEventListener('change',update);
+}
+const money=value=>'₹'+value.toLocaleString('en-IN');
+function update(){
+  const km=distance(originCity.value,destinationCity.value);
+  const count=Number(passengers.value);
+  document.getElementById('count').textContent=count;
+  document.getElementById('distance').textContent=km?Math.round(km).toLocaleString('en-IN')+' km between city centres':'Select two different cities.';
+  const prices=rows.map(row=>{
+    const floor=Number(row.dataset.min);
+    return Math.round((floor+(Number(row.dataset.base)-floor)*km/referenceKm)/10)*10;
+  });
+  const largest=Math.max(...prices);
+  rows.forEach((row,i)=>{
+    row.cells[1].textContent=km?money(prices[i]):'—';
+    row.querySelector('span').textContent=km?money(prices[i]*count):'—';
+    row.querySelector('.farebar').style.setProperty('--share',km?prices[i]/largest:0);
+  });
+}
+passengers.addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
