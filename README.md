@@ -20,6 +20,10 @@ The demos run in the browser. They use sample data and do not send orders, make 
 
 The [Espressoulster Coffee case study](https://tharun-mada.vercel.app/android-restaurant-ordering) follows a customer from scanning a table’s QR code to tracking an order. It also covers takeaway directions with MapLibre, the staff dashboard and the logic behind the seating planner.
 
+### Java transport reservations
+
+[Compare fares for 28 Indian cities](https://tharun-mada.vercel.app/java-transport-reservations). The case study explains how I used Java collections to manage booking histories. The browser demo compares sample fares before tax for up to six passengers.
+
 ## How the portfolio works
 
 - **Opening and navigation** · The introduction plays on entry. Scroll, swipe up or press Escape to move directly to the portfolio. If the browser blocks the Gnani Arko voiceover, the first permitted tap, click or keypress starts it.
@@ -37,7 +41,7 @@ From the repository root, start a local server with Python 3. No build step or A
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [the homepage](http://127.0.0.1:8080/) or [the Android case study](http://127.0.0.1:8080/android-restaurant-ordering.html). Use the full `.html` filename for the case study on Python’s server. Vercel serves it at the shorter `/android-restaurant-ordering` address.
+Open [the homepage](http://127.0.0.1:8080/), [the Android case study](http://127.0.0.1:8080/android-restaurant-ordering.html) or [the transport case study](http://127.0.0.1:8080/java-transport-reservations.html). Use the full `.html` filenames on Python’s server. Vercel serves both case studies without the extension.
 
 ## Assets
 
