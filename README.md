@@ -1,33 +1,44 @@
-# Tharun Mada — Full-stack and Android developer
+# Tharun Mada · Full-stack and Android developer
 
-[Visit Tharun Mada’s live portfolio](https://tharun-mada.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/tharun-mada-b23238299/)
+**[Open my portfolio](https://tharun-mada.vercel.app/)** · [Work experience](https://tharun-mada.vercel.app/#experience) · [LinkedIn](https://www.linkedin.com/in/tharun-mada-b23238299/)
 
-I’m Tharun Mada, a full-stack developer in the Greater Chennai area. My portfolio covers my Android and web projects, Python automation at Headrun Technologies, and radar classification work at DRDL. I built this site with HTML, CSS, JavaScript and Canvas.
+I build web and Android apps and automate data workflows with Python. At Headrun Technologies, I worked on freight tracking, web crawlers and generative AI tools. At DRDL, I trained a classifier to identify aircraft in radar data.
 
-## Android restaurant ordering
+This repository contains my portfolio website and its interactive browser demos. The site runs on HTML, CSS, JavaScript and Canvas.
 
-[Read the Espressoulster Coffee case study](https://tharun-mada.vercel.app/android-restaurant-ordering). It covers table QR codes, takeaway directions with MapLibre and a staff dashboard. The interactive planner shows how a party of eight can use two tables instead of three.
+## Try the projects
 
-## Try the demos
+| Demo | What to try |
+| --- | --- |
+| [Espressoulster Coffee](https://tharun-mada.vercel.app/#coffee) | Switch between dine-in and takeaway. Add a cold brew to the cappuccino and croissant to take the sample total from ₹280 to ₹460. |
+| [Interactive table planner](https://tharun-mada.vercel.app/android-restaurant-ordering) | Move the slider from five guests to eight. The planner switches from one six-seat table to two tables with exactly eight seats. |
+| [Transport reservations](https://tharun-mada.vercel.app/#transport) | Choose two passengers for Chennai to Bengaluru. Compare the ₹1,300 sample bus fare with the train and flight options. |
 
-- Choose dine-in or takeaway and adjust items to calculate a sample order total.
-- Change the party size to see how the café planner chooses tables. It minimizes unused seats and then the number of tables.
-- Choose two cities, swap them, select bus, train or flight and adjust the passenger count. These sample fares use the distance between city centres. They do not represent availability or real prices.
+The demos run in the browser. They use sample data and do not send orders, make reservations or process payments.
 
-Both demos run entirely in the browser. They do not submit bookings, send data or require API keys.
+### How the Android app works
+
+The [Espressoulster Coffee case study](https://tharun-mada.vercel.app/android-restaurant-ordering) follows a customer from scanning a table’s QR code to tracking an order. It also covers takeaway directions with MapLibre, the staff dashboard and the logic behind the seating planner.
+
+## How the portfolio works
+
+- **Opening and navigation** · The introduction plays on entry. Scroll, swipe up or press Escape to move directly to the portfolio. If the browser blocks the Gnani Arko voiceover, the first permitted tap, click or keypress starts it.
+- **Portrait** · Scrolling moves through 81 poses stored in one image. The site uses a static portrait for reduced motion and as a fallback. The poses are AI-assisted edits of my profile photo.
+- **Pointer effects** · Code fragments and glass ripples follow a mouse or pen. A shared mask keeps them clear of the portrait and controls. The effects stop during scrolling and are disabled for touch and reduced motion.
+- **3D scenes** · A background worker renders the interactive models, with a main-thread fallback.
+
+See [the page structure](index.html), [styles](style.css), [demo logic](app.js), [motion effects](motion.js) and [3D renderer](renderer.js).
 
 ## Run locally
 
-Run `python3 -m http.server 8080` in this directory and open http://localhost:8080. No build step is needed.
+From the repository root, start a local server with Python 3. No build step or API keys are required.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open [the homepage](http://127.0.0.1:8080/) or [the Android case study](http://127.0.0.1:8080/android-restaurant-ordering.html). Use the full `.html` filename for the case study on Python’s server. Vercel serves it at the shorter `/android-restaurant-ordering` address.
 
 ## Assets
 
 Manrope, IBM Plex Mono and DM Serif Display are bundled with their respective Open Font License files. The downloadable résumé is the public version.
-
-The introduction uses a Gnani Arko voiceover. The intro starts immediately. Each visit attempts playback once the page is visible. If the browser blocks autoplay, the first permitted tap, click or keypress starts the greeting, even after the intro ends. The page respects reduced motion. Portrait poses are AI-assisted studio edits of my profile picture. The interactive objects are rendered locally with JavaScript, CSS and Canvas.
-
-The portrait uses 81 precomputed frames. A single decoded image supplies the canvas in both directions. The original static portrait remains available for reduced motion and as a fallback.
-
-Short code blocks, glass droplets and ripples follow a mouse or pen. A shared clipping layer protects the portrait, links, forms and draggable globe. Movement effects stop on clicks and scrolling, and are disabled for touch and reduced motion.
-
-The 3D models use a background worker with an on-demand main-thread fallback. Serve the files over HTTP or HTTPS so the browser can load renderer.js.
