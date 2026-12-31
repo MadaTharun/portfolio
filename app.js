@@ -374,6 +374,21 @@ position();
     endTimer=setTimeout(()=>closeFilm(),paused?2800:6950);
   }
   window.addEventListener('motionchange',()=>{if(paused)closeFilm(true)});
+  // A visitor can move straight to the portfolio with normal scroll or keyboard navigation.
+  // The full intro still plays by default and the greeting can finish independently.
+  let touchOrigin = null;
+  opening.addEventListener('wheel', event => {
+    if (!event.ctrlKey && event.deltaY > 4) closeFilm(true);
+  }, {passive:true});
+  opening.addEventListener('touchstart', event => {
+    touchOrigin = event.touches.length === 1 ? event.touches[0].clientY : null;
+  }, {passive:true});
+  opening.addEventListener('touchmove', event => {
+    if (touchOrigin !== null && event.touches.length === 1 && touchOrigin - event.touches[0].clientY > 32) closeFilm(true);
+  }, {passive:true});
+  opening.addEventListener('keydown', event => {
+    if (['Escape','PageDown','ArrowDown',' '].includes(event.key)) closeFilm(true);
+  });
   window.addEventListener('hashchange',()=>closeFilm(true));
   window.addEventListener('load',()=>{if(playing)align()},{once:true});
   window.addEventListener('pageshow',e=>{if(e.persisted){if(opening.hidden)play();else startVoice()}});
